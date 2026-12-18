@@ -1,0 +1,44 @@
+plugins {
+    id 'com.android.application'
+}
+
+def vCode = project.hasProperty('versionCode') ? project.property('versionCode') as int : 1
+
+android {
+    namespace 'com.agent.materialtest3'
+    compileSdk 34
+
+    signingConfigs {
+        stableDebug {
+            storeFile file("debug.keystore")
+            storePassword "android"
+            keyAlias "androiddebugkey"
+            keyPassword "android"
+        }
+    }
+
+    defaultConfig {
+        applicationId "com.agent.materialtest3"
+        minSdk 24
+        targetSdk 34
+        versionCode vCode
+        versionName "MaterialTest3-1.0.${vCode}"
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.stableDebug
+        }
+        release { minifyEnabled false }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'com.google.android.material:material:1.11.0'
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+}
